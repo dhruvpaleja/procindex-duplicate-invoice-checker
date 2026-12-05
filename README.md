@@ -2,7 +2,7 @@
 
 A free AP tool built to sit next to the eight on [procindex.com/tools](https://procindex.com/tools): paste a bill register and it finds the bills that would be paid twice, and says what to hold before the payment run.
 
-**Live:** https://procindex-by-dhruv.vercel.app/tools/duplicate-invoice-checker/ · the tools index with the new card: https://procindex-by-dhruv.vercel.app/tools/
+**Live:** https://dhruvpaleja.github.io/procindex-duplicate-invoice-checker/ · the tools index with the new card: https://dhruvpaleja.github.io/procindex-duplicate-invoice-checker/tools/
 
 It follows the match tiers in ProcIndex's own guide, [Duplicate payments and vendor master controls](https://procindex.com/blog/duplicate-payments-vendor-master):
 
