@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Duplicate Invoice Checker: find bills that would be paid twice | ProcIndex</title>
+<meta name="description" content="Paste your open and recent bills. The checker finds exact duplicates, references keyed differently, the same bill under two vendor records, and revised invoices, and tells AP what to hold before the payment run.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/tool.css">
+<link rel="stylesheet" href="/assets/tool-shared.css">
+<link rel="stylesheet" href="/assets/dup.css">
+</head>
+<body>
+<nav class="nav" aria-label="Main navigation"> <div class="container nav-inner"> <a href="https://procindex.com/" class="nav-logo" aria-label="ProcIndex home"> <span class="logo-text">ProcIndex</span> </a> <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"> <span></span><span></span><span></span> </button> <div class="nav-links" id="nav-links"> <a href="https://procindex.com/construction" class="nav-link"> Construction </a><a href="https://procindex.com/manufacturing" class="nav-link"> Manufacturing </a><a href="https://procindex.com/accounts-payable-ai-agents" class="nav-link"> Accounts payable </a><a href="https://procindex.com/accounts-receivable-ai-agents" class="nav-link"> Accounts receivable </a><a href="https://procindex.com/reconciliation-ai-agents" class="nav-link"> Reconciliation </a><a href="/tools/" class="nav-link" aria-current="page"> Tools </a><a href="https://procindex.com/blog" class="nav-link"> Blog </a> <a href="https://procindex.com/book-demo" class="nav-cta">Book a demo</a> </div> </div> </nav>
+
+<main class="tool-page">
+<div class="container">
+<nav class="tool-crumbs" aria-label="Breadcrumb"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Duplicate Invoice Checker</span></nav>
+
+<header class="tool-hero">
+ <p class="tool-eyebrow">Free AP tool. No signup.</p>
+ <h1>Find the bills you are about to pay twice.</h1>
+ <p>Paste your open and recently paid bills. The checker compares every bill with every other one and finds exact duplicates, references keyed differently, the same bill under two vendor records, one-character typos and revised invoices. It tells you what to hold before the payment run and what to recover if a bill was already paid twice.</p>
+</header>
+
+<noscript><p class="tool-invalid">Turn on JavaScript to edit the bills and run the check.</p></noscript>
+
+<form id="dup-form" novalidate>
+ <section class="tool-panel match-settings" aria-labelledby="settings-heading">
+  <h2 id="settings-heading">Check settings</h2>
+  <p class="tool-note">The bills below are a fictional example. Replace them with your own. The check runs in your browser and nothing you enter is sent anywhere.</p>
+  <div class="tool-fields match-fields">
+   <div class="tool-field">
+    <label for="days">Same amount, different reference</label>
+    <div class="tool-input"><input id="days" type="text" inputmode="numeric" autocomplete="off" value="7" aria-describedby="days-help"><span>days apart or less</span></div>
+    <p id="days-help" class="tool-help">A supplier that resends an unpaid bill sometimes gives it a new number. Bills about a month apart are treated as recurring.</p>
+   </div>
+   <div class="tool-field">
+    <label for="tol">Amount tolerance</label>
+    <div class="tool-input"><input id="tol" type="text" inputmode="decimal" autocomplete="off" value="0.00" aria-describedby="tol-help"><span>$ per bill</span></div>
+    <p id="tol-help" class="tool-help">Amounts this close count as the same amount. Leave at 0.00 to require the exact amount.</p>
+   </div>
+   <div class="tool-field">
+    <label for="scope">Bills to compare</label>
+    <div class="tool-input"><select id="scope" aria-describedby="scope-help">
+     <option value="all" selected>Open, scheduled and paid</option>
+     <option value="unpaid">Open and scheduled only</option>
+    </select></div>
+    <p id="scope-help" class="tool-help">Include paid bills to catch a new bill that repeats one you already paid.</p>
+   </div>
+  </div>
+  <div class="tool-actions">
+   <button type="button" id="dup-reset" class="tool-reset">Reset example</button>
+   <button type="button" id="dup-clear" class="tool-reset">Clear all bills</button>
+  </div>
+ </section>
+
+ <section class="tool-panel" aria-labelledby="bills-heading">
+  <h2 id="bills-heading">Bills</h2>
+  <p class="tool-note">One row per bill, as it sits in the AP subledger or the payment batch. Status is optional.</p>
+  <div class="match-scroll">
+   <table class="match-input dup-input">
+    <colgroup><col class="col-vendor"><col class="col-ref"><col class="col-date"><col class="col-amt"><col class="col-status"><col class="col-remove"></colgroup>
+    <thead><tr><th scope="col">Vendor record</th><th scope="col">Invoice number</th><th scope="col">Invoice date</th><th scope="col">Amount</th><th scope="col">Status</th><th scope="col"><span class="visually-hidden">Remove</span></th></tr></thead>
+    <tbody id="rows"></tbody>
+   </table>
+  </div>
+  <button type="button" class="tool-reset match-add" id="dup-add">Add a bill</button>
+  <details class="match-paste">
+   <summary>Paste rows from a spreadsheet, CSV or ERP export</summary>
+   <label for="paste">Copy rows from Excel, Google Sheets, or an aged payables or bill register export. Use the column order Vendor, Invoice number, Invoice date, Amount, Status, or include a header row and the columns can be in any order. Pasted rows replace the bills above.</label>
+   <textarea id="paste" rows="5" spellcheck="false" autocomplete="off" placeholder="Pelmire Steel Supply	INV-1042	2026-11-03	18420.00	Open"></textarea>
+   <button type="button" class="btn-secondary" id="paste-use">Use these rows</button>
+   <p id="paste-status" class="tool-help match-paste-status" role="status" aria-live="polite"></p>
+  </details>
+ </section>
+</form>
+
+<p id="dup-status" class="tool-status" role="status" aria-live="polite">Results update as you type.</p>
+
+<section class="match-results" aria-labelledby="results-heading">
+ <h2 id="results-heading">Result</h2>
+ <div id="dup-invalid" class="tool-invalid" hidden><p>Fix these to see the result:</p><ul id="dup-errors"></ul></div>
+ <div id="dup-output">
+  <div class="tool-grid">
+   <div class="tool-headline">
+    <p class="label">Before the next payment run</p>
+    <p class="value" id="out-headline">&nbsp;</p>
+    <p class="detail" id="out-detail"></p>
+   </div>
+   <dl class="tool-lines">
+    <div><dt>Bills checked</dt><dd id="out-bills"></dd></div>
+    <div><dt>Would be paid twice</dt><dd id="out-risk"></dd></div>
+    <div><dt>Already paid twice, to recover</dt><dd id="out-paid"></dd></div>
+    <div><dt>Recurring, allowed with evidence</dt><dd id="out-recurring"></dd></div>
+    <div class="total"><dt>Bills to hold</dt><dd id="out-hold"></dd></div>
+   </dl>
+  </div>
+  <div class="match-scroll match-result-wrap">
+   <table class="match-result dup-result">
+    <thead><tr><th scope="col">Vendor</th><th scope="col">Result</th><th scope="col">Bills</th><th scope="col">Amount</th><th scope="col">Next step</th></tr></thead>
+    <tbody id="dup-result-rows"></tbody>
+   </table>
+  </div>
+  <p id="dup-none" class="tool-note dup-none" hidden>No likely duplicates in these bills. Run the check again with paid bills included before each payment run.</p>
+  <div class="tool-actions">
+   <button id="dup-download" class="btn-primary" type="button">Download the result (.csv)</button>
+  </div>
+  <p class="tool-note match-download-note">The file lists every flagged bill with its group, result, reason and next step, plus the settings you used.</p>
+ </div>
+</section>
+
+<section class="tool-section" aria-labelledby="kinds-heading">
+ <h2 id="kinds-heading">What the checker flags</h2>
+ <dl class="tool-formulas">
+  <div><dt>Exact duplicate</dt><dd>Same vendor record, same invoice number, same amount. Usually the same PDF entered twice, or a “second notice” copy of an unpaid bill. Hold the later copy and void it once a reviewer confirms.</dd></div>
+  <div><dt>Same reference, keyed differently</dt><dd>One copy reads INV-00451, the other INV 451 or inv451. The checker removes spaces, punctuation, prefixes such as INV and leading zeroes before comparing, and keeps the original references in the result.</dd></div>
+  <div><dt>Same bill under two vendor records</dt><dd>The supplier exists twice in the vendor master, for example “Pelmire Steel Supply” and “Pelmire Steel Supply, Inc.”, and each record got its own copy. Route it to the vendor master owner as well as AP.</dd></div>
+  <div><dt>Reference differs by one character</dt><dd>77812 and 77821 for the same amount from the same supplier: a swapped pair of digits, a dropped character or a misread scan. Open both source invoices before paying either.</dd></div>
+  <div><dt>Revised bill, original still open</dt><dd>The same invoice number with a different amount. Pay the revision only after the supplier credits or voids the original.</dd></div>
+  <div><dt>Same amount, different reference</dt><dd>The same supplier billed the same amount twice within the window you set. Compare the lines, delivery tickets and PO; if both are valid, record why before releasing the second.</dd></div>
+  <div><dt>Recurring bill</dt><dd>Rent, equipment leases and retainers repeat the amount about once a month under new numbers. The checker lists them but does not hold them, so the reviewer can note the service period and move on.</dd></div>
+ </dl>
+ <p>These follow the order of strength in our guide to <a href="https://procindex.com/blog/duplicate-payments-vendor-master">duplicate payments and vendor master controls</a>: the stronger the match, the more confident the hold.</p>
+</section>
+
+<section class="tool-section" aria-labelledby="method-heading">
+ <h2 id="method-heading">How the checker compares bills</h2>
+ <p>Every bill is compared with every other bill. Vendor names are compared after removing letter case, punctuation and legal suffixes such as Inc., LLC and Co, so two spellings of one supplier are treated as the same supplier on two vendor records. Invoice numbers are compared after removing spaces, punctuation, a leading INV, BILL, NO or REF, and leading zeroes. Two numbers that differ by one character, or by two neighbouring characters swapped, count as a one-character difference when they are at least four characters long and the amounts agree.</p>
+ <p>Bills that match each other are grouped, so three copies of one invoice show as one group with two bills to hold. The amount that would be paid twice counts every copy after the first. Groups where two or more bills are already marked paid move to the top, because that money has to be recovered rather than held. A bill dated 26 to 35 days after another for the same amount is treated as part of a monthly series and is not held. Amounts are compared to the cent unless you set a tolerance. Up to 5,000 bills can be checked at once.</p>
+ <p>ProcIndex’s <a href="https://procindex.com/accounts-payable-ai-agents">AP agent</a> runs this check at bill entry inside your ERP, across email, vendor portal and paper intake, and again on the payment batch before it is released.</p>
+</section>
+
+<section class="tool-section" aria-labelledby="related-heading">
+ <h2 id="related-heading">Related</h2>
+ <div class="tool-related">
+  <a href="https://procindex.com/blog/duplicate-payments-vendor-master"><strong>Duplicate payments and vendor master controls</strong><span>Where duplicate bills come from, and how to recover a duplicate payment.</span></a>
+  <a href="https://procindex.com/tools/three-way-match-checker"><strong>3-way match checker</strong><span>Once a bill is unique, check it against the PO and the goods receipt.</span></a>
+  <a href="https://procindex.com/tools/early-payment-discount-calculator"><strong>Early-payment discounts</strong><span>Decide which of the clean bills are worth paying early.</span></a>
+ </div>
+</section>
+
+<section class="tool-section" aria-labelledby="faq-heading">
+ <h2 id="faq-heading">Common questions</h2>
+ <dl class="tool-faq">
+  <div><dt>What is a duplicate invoice?</dt><dd>A duplicate invoice is a bill for goods or services that has already been billed, entered or paid. It can be an exact copy, a resent copy with a new number, or the same bill posted to a second vendor record for the same supplier.</dd></div>
+  <div><dt>Why does our ERP not catch these?</dt><dd>Most ERPs warn on an exact vendor and invoice number match. They miss INV-00451 against INV 451, a second vendor record for the same supplier, and a bill resent under a new number, which are the cases that get paid twice.</dd></div>
+  <div><dt>Which bills should I paste?</dt><dd>The open and scheduled bills for the next payment run, plus the bills paid in the last 90 days. A new bill that repeats one you already paid only shows up if the paid one is in the list.</dd></div>
+  <div><dt>What do I do when a bill was already paid twice?</dt><dd>Ask the supplier for a refund, or agree in writing to offset the overpayment against their next bill. Record either one against the vendor so the debit balance clears, and keep the case tied to the original duplicate.</dd></div>
+  <div><dt>Will it flag our monthly rent?</dt><dd>It lists it as recurring and does not hold it. Note the service period or contract schedule for each bill so the next reviewer can see why both were paid.</dd></div>
+  <div><dt>Is the data I enter sent anywhere?</dt><dd>No. The check runs in your browser, and the bills you type or paste are not uploaded, stored or sent anywhere.</dd></div>
+ </dl>
+</section>
+</div>
+</main>
+
+<footer class="footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><div class="footer-logo">ProcIndex</div><p>AI accounting agents for construction and manufacturing.</p><div class="footer-trust-badge"><a href="https://procindex.com/soc2-report" aria-label="Request our SOC 2 Type II report"><img src="/images/soc2-logo.png" alt="AICPA SOC for Service Organizations, SOC 2 Type II" width="46" height="46" loading="eager"><span class="footer-trust-caption">SOC 2 Type II</span></a></div></div><div class="footer-col"><h2>Product</h2><a href="https://procindex.com/ai-accounting-agents">AI accounting agents</a><a href="https://procindex.com/accounts-payable-ai-agents">Accounts payable</a><a href="https://procindex.com/lien-waiver-agent">Lien waiver agent</a><a href="https://procindex.com/accounts-receivable-ai-agents">Accounts receivable</a><a href="https://procindex.com/reconciliation-ai-agents">Reconciliation</a><a href="https://procindex.com/month-end-close-ai-agents">Month-end close (early access)</a></div><div class="footer-col"><h2>Solutions</h2><a href="https://procindex.com/construction">Construction</a><a href="https://procindex.com/manufacturing">Manufacturing</a><a href="https://procindex.com/field-services">Field services</a><a href="https://procindex.com/industries">All industries</a><a href="https://procindex.com/solutions/cfo-automation-guide">For CFOs</a><a href="https://procindex.com/best-ai-accounting-agents">Choosing an AI agent</a></div><div class="footer-col"><h2>Resources</h2><a href="https://procindex.com/blog">Blog</a><a href="/tools/">Free tools</a><a href="https://procindex.com/tools/ap-roi-calculator">AP ROI calculator</a><a href="https://procindex.com/tools/bank-reconciliation">Bank reconciliation tool</a><a href="https://procindex.com/ai-accounting-agent-index-2026">AI agent index</a><a href="https://procindex.com/best-ai-tools-for-accounting">Best AI tools</a></div><div class="footer-col"><h2>Company</h2><a href="https://procindex.com/about">About</a><a href="https://procindex.com/contact">Contact</a><a href="https://procindex.com/careers">Careers</a><a href="https://procindex.com/security">Security</a><a href="https://procindex.com/soc2-report">SOC 2 report</a><a href="https://procindex.com/privacy">Privacy</a><a href="https://procindex.com/terms">Terms</a></div></div><div class="footer-bottom"><p class="footer-legal"><span>Unsolicited build by Dhruv Paleja for ProcIndex, not affiliated. Code: <a href="https://github.com/dhruvpaleja/procindex-duplicate-invoice-checker">github.com/dhruvpaleja/procindex-duplicate-invoice-checker</a></span></p></div></div></footer>
+
+<script src="/assets/script.js"></script>
+<script type="module" src="/js/page.js"></script>
+</body>
+</html>
