@@ -3,3 +3,7 @@ node_modules/
 .vercel/
 
 .vercel
+_media/
+npm.log
+web/node_modules/
+web/dist/
