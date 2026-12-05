@@ -1,0 +1,19 @@
+/* Duplicate Invoice Checker: only what the shared tool styles do not already cover */
+.dup-input{min-width:720px}
+.dup-input .col-vendor{width:27%}
+.dup-input .col-ref{width:18%}
+.dup-input .col-date{width:17%}
+.dup-input .col-amt{width:16%}
+.dup-input .col-status{width:14%}
+.dup-input .col-remove{width:40px}
+.dup-result td:nth-child(2){width:32%}
+
+.dup-result td:nth-child(4){white-space:nowrap}
+.dup-none{margin-top:16px}
+@media(max-width:640px){.dup-result td:nth-child(3) span{white-space:normal}.dup-result td:nth-child(4){white-space:normal}}
+.match-scroll{position:relative}
+.dup-result td:first-child{min-width:150px;overflow-wrap:normal}
+.dup-result td:nth-child(3) span{white-space:normal}
+.dup-result td:nth-child(2){width:27%}
+.dup-result td:nth-child(3){width:21%;min-width:210px}
+.dup-result td:last-child{width:26%}

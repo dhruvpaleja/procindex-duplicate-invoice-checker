@@ -1,0 +1,1125 @@
+/* ProcIndex design system: V3 industry homepage + shared secondary pages */
+
+*,
+*::before,
+*::after{ margin: 0; padding: 0; box-sizing: border-box; }
+
+:root{
+    --font: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-display: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-display-alt: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
+
+    --n950: #09090b; --n900: #18181b; --n800: #27272a; --n700: #3f3f46;
+    --n600: #52525b; --n500: #71717a; --n400: #a1a1aa; --n300: #d4d4d8;
+    --n200: #e4e4e7; --n100: #f4f4f5; --n50: #fafafa;
+
+    /* One palette for every page: ink and paper, with teal for done, amber for
+       attention and coral for the one call to action. The old slate-blue scale
+       is gone; the copper names stay as a neutral warm-grey ramp so older rules
+       keep working. */
+    --copper: #6f6c68; --copper-100: #efeeec; --copper-200: #e3e1de;
+    --copper-300: #c9c6c2; --copper-400: #9a9792; --copper-500: #6f6c68;
+    --copper-600: #3a3836; --copper-700: #0f0f0f;
+
+    --teal: #3d9b73; --teal-100: #e4f3ec;
+    --amber: #d9a441;
+
+    --bg: #f6f5f4; --bg-subtle: #efeeec; --bg-muted: #e6e4e1;
+    --text: #0f0f0f; --text-2: #4b4b4b; --text-3: #6b6b6b;
+    --border: rgba(0, 0, 0, 0.12);
+    --border-soft: rgba(0, 0, 0, 0.08);
+
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+    --radius: 8px; --radius-lg: 12px; --radius-xl: 16px; --radius-full: 9999px;
+
+    --border-hover: rgba(0, 0, 0, 0.22);
+    --surface-elevated: rgba(249, 251, 254, 0.82);
+    --background: var(--bg-subtle);
+    --text-primary: var(--text);
+    --text-secondary: var(--text-2);
+    --text-tertiary: var(--text-3);
+    --border-strong: rgba(0, 0, 0, 0.12);
+    --accent: var(--copper-600);
+    --accent-hover: var(--copper-700);
+    --gray-100: var(--bg-subtle);
+    --primary: var(--copper-600);
+    --primary-rgb: 75, 89, 109;
+    --coral: #e8604f;
+    --coral-400: #f97468;
+    --coral-500: #e8604f;
+    --coral-600: #d64535;
+    --ring: 0 0 0 1px var(--border);
+
+    --brand-mark-url: url(/images/procindex-p-light.png);
+}
+
+html{
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body{
+    font-family: var(--font);
+    font-size: 16px; line-height: 1.6;
+    color: var(--text);
+    background: #fff;
+    overflow-x: hidden;
+}
+
+.container{ max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+a:focus-visible,
+button:focus-visible{
+    outline: 2px solid var(--copper-600);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.visually-hidden{
+    position: absolute; width: 1px; height: 1px;
+    padding: 0; margin: -1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ===== NAV - frosted glass ===== */
+.nav{
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(247, 250, 253, 0.84);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border-bottom: 1px solid var(--border);
+}
+.nav-inner{ display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.nav-logo{ display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+.nav-logo-mark{ width: 27px; height: 36px; flex-shrink: 0; }
+/* Supplied P bitmap - used directly, never redrawn as SVG */
+.brand-mark{
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-image: var(--brand-mark-url);
+    background-size: contain; background-repeat: no-repeat; background-position: center;
+}
+/* The mark stands on its own on the ink nav: no chip, no border */
+.nav-logo .nav-logo-mark { width: 27px; height: 36px; }
+.logo-text{ font-size: 16px; font-weight: 700; color: var(--text); letter-spacing: -0.04em; }
+
+.nav-links{ display: flex; align-items: center; gap: 28px; }
+.nav-link{
+    font-size: 13px; font-weight: 500; color: var(--text-2);
+    text-decoration: none; transition: color 0.15s;
+    display: inline-flex; align-items: center; min-height: 44px;
+}
+.nav-link:hover{ color: var(--text); }
+
+/* Paper pill on the ink nav bar: the same button the homepage uses. */
+.nav-cta{
+    position: relative;
+    display: inline-flex; align-items: center;
+    height: 40px; min-height: 40px; padding: 0 16px;
+    font-size: 13px; font-weight: 500; line-height: 1;
+    background: var(--bg);
+    color: var(--text); text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: var(--radius-full);
+    transition: background-color 0.15s, transform 0.15s;
+}
+.nav-cta::before{
+    content: ""; position: absolute; inset: -2px 0;
+}
+.nav-cta:hover{ background: #fff; }
+.nav-cta:active{ transform: scale(0.97); }
+.nav-cta:focus-visible{ border-radius: var(--radius-full); }
+
+.mobile-toggle{
+    display: none; flex-direction: column; gap: 4px;
+    width: 44px; height: 44px; align-items: center; justify-content: center;
+    background: none; border: none; cursor: pointer;
+}
+.mobile-toggle span{ width: 16px; height: 1.5px; background: var(--text); border-radius: 1px; transition: transform 0.2s, opacity 0.2s; }
+.mobile-toggle[aria-expanded="true"] span:nth-child(1){ transform: translateY(5.5px) rotate(45deg); }
+.mobile-toggle[aria-expanded="true"] span:nth-child(2){ opacity: 0; }
+.mobile-toggle[aria-expanded="true"] span:nth-child(3){ transform: translateY(-5.5px) rotate(-45deg); }
+
+/* ===== SHARED HERO (product/solution consumers) ===== */
+.hero-title {
+    font-size: clamp(36px, 4.5vw, 52px);
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    color: var(--text);
+    margin-bottom: 16px;
+}
+
+.hero-gradient {
+    background: linear-gradient(135deg, var(--copper-500) 0%, var(--coral-500) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-subtitle {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-2);
+    max-width: 420px;
+    margin-bottom: 24px;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+}
+
+.hero-note { font-size: 13px; color: var(--text-3); }
+
+/* ===== BUTTONS ===== */
+/* The one call to action: white on coral, the same on every page. (3.4:1 on
+   contrast checkers; the owner chose the look over the darker red that passes.) */
+.btn-primary{
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 22px; min-height: 44px;
+    font-size: 14px; font-weight: 500; font-family: inherit;
+    text-decoration: none; color: #fff;
+    background: var(--coral);
+    border: 1px solid transparent; border-radius: var(--radius-full); cursor: pointer;
+    transition: background 0.15s, transform 0.15s;
+}
+.btn-primary:hover{ background: var(--coral-600); }
+.btn-primary:active{ transform: scale(0.98); }
+
+.btn-secondary{
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 22px; min-height: 44px;
+    font-size: 14px; font-weight: 500;
+    text-decoration: none; color: var(--text);
+    background: transparent;
+    border: 1px solid rgba(0, 0, 0, 0.28);
+    border-radius: var(--radius-full);
+    transition: border-color 0.15s, background 0.15s;
+}
+.btn-secondary:hover{ border-color: rgba(0, 0, 0, 0.6); background: rgba(0, 0, 0, 0.04); }
+
+.btn-lg { padding: 12px 28px; font-size: 15px; }
+
+/* ===== HOME HERO ===== */
+.home-page{
+    background: #fff;
+}
+.home-page .nav{
+    background: rgba(255,255,255,0.92);
+}
+
+/* ===== LEDGER BACKGROUND: ghost assets + curvy bands, blended into the page ===== */
+.ledger-bg{
+    position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    mask-image: linear-gradient(180deg, transparent 0%, black 7%, black 93%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 7%, black 93%, transparent 100%);
+}
+
+/* --- Ghost construction/manufacturing assets: copper strokes at watermark opacity --- */
+.ghost{ position: absolute; color: var(--copper-700); pointer-events: none; z-index: 0; }
+.ghost svg{ display: block; width: 100%; height: auto; }
+.ghost-crane{
+    left: -48px;
+    top: 56px;
+    bottom: 0;
+    /* Full-height when it fits; cap width so the tip stays left of center and fully visible */
+    width: min(42vw, 520px, calc((100% - 56px) * 720 / 650));
+    opacity: .08;
+}
+.ghost-crane svg{
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+.ghost-factory{
+    right: -12px;
+    top: 64px;
+    bottom: 0;
+    width: min(34vw, 420px, calc((100% - 64px) * 500 / 640));
+    opacity: .08;
+}
+.ghost-factory svg{
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* --- Curvy ledger bands: full-bleed SVG, edges dissolved --- */
+.bands-svg{
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    display: block;
+    opacity: .42;
+}
+.band-label-svg{
+    font-family: var(--font-mono); font-size: 10.5px; font-weight: 400;
+    letter-spacing: .14em;
+    fill: rgba(57,69,85,0.12);
+}
+
+/* Brand typography: shared by the homepage and opt-in secondary pages. */
+.home-page,
+.brand-theme{
+    --font: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-display: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-display-alt: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
+}
+.home-page h1,
+.home-page h2,
+.home-page h3{ text-wrap: balance; }
+.home-page p,
+.home-page li{ text-wrap: pretty; }
+
+/* ===== HERO STAGE: HEAD ERP marquee (duplicated track) ===== */
+
+/* ===== SECTIONS SHARED ===== */
+.section-eyebrow{
+    font-size: 14px; font-weight: 500;
+    color: var(--text-3);
+    margin-bottom: 14px; text-align: center;
+}
+.section-eyebrow.light{ color: rgba(255,255,255,0.46); }
+.section-heading{
+    font-family: var(--font-display);
+    font-size: clamp(34px, 4.2vw, 56px);
+    font-weight: 600; line-height: 1; letter-spacing: -0.03em;
+    color: var(--text); text-align: center;
+    margin-bottom: 16px; text-wrap: balance;
+}
+.section-heading.light{ color: #f7f9fc; }
+.section-desc{
+    max-width: 560px; margin: 0 auto;
+    font-size: 17px; line-height: 1.7; color: rgba(21,27,35,0.68);
+    text-align: center;
+}
+.section-desc.light{ color: rgba(255,255,255,0.56); }
+
+/* ===== PROBLEM: unified vertical narrative (legacy flow styles) ===== */
+/* Before/with comparison flow (replaces single-state ledger list) */
+
+/* Per-item state tags: mobile only (desktop uses the column head) */
+
+/* ===== AGENTS ===== */
+a.agent-line:hover{ border-color: var(--copper-200); box-shadow: 0 0 0 1px var(--copper-200), var(--shadow-md); }
+
+/* ===== HOW IT WORKS ===== */
+
+/* ===== CONTROL / RESULTS ===== */
+
+/* ===== SHARED CTA (product/solution consumers) ===== */
+.cta-section {
+    padding: 96px 0;
+    background: var(--n900);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.04);
+}
+
+.cta-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    height: 250px;
+    background: radial-gradient(ellipse, rgba(0, 0, 0, 0.12), transparent 60%);
+    pointer-events: none;
+}
+
+.cta-content {
+    position: relative;
+    z-index: 1;
+    max-width: 520px;
+    margin: 0 auto;
+}
+.cta-content h2 {
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #fff;
+    margin-bottom: 10px;
+    line-height: 1.2;
+}
+.cta-content p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+.cta-content .btn-primary {
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, var(--copper-600) 0%, var(--copper-700) 100%);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.3), 0 4px 16px rgba(47,56,68,0.24), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+.cta-content .btn-primary:hover {
+    background: linear-gradient(135deg, var(--copper-700) 0%, #2a3645 100%);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3), 0 8px 24px rgba(47,56,68,0.28), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+/* Homepage CTA overrides */
+/* ===== HOME GUIDES ===== */
+
+/* ===== FOOTER ===== */
+.footer{
+    padding: 64px 0 30px;
+    background:
+        radial-gradient(70% 130% at 50% 0%, rgba(0, 0, 0, 0.14), transparent 62%),
+        linear-gradient(180deg, #0d1420 0%, #090e15 100%);
+    color: rgba(255,255,255,0.38); border-top: 1px solid rgba(255,255,255,0.07);
+}
+.footer-grid{ display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 40px; margin-bottom: 44px; }
+.footer-brand{ max-width: 260px; }
+.footer-logo{ display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 8px; letter-spacing: -0.02em; }
+/* The mark alone beside the footer wordmark */
+.footer-logo .nav-logo-mark,
+.footer-logo .brand-mark { width: 21px; height: 28px; }
+.footer-brand p{ font-size: 13.5px; line-height: 1.6; color: rgba(255,255,255,0.62); }
+.footer-trust-badge{ display: flex; align-items: center; gap: 12px; margin-top: 20px; }
+.footer-trust-badge a {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 9px 14px; margin-left: -14px;
+    border: 1px solid rgba(255,255,255,0.09); border-radius: 12px;
+    background: rgba(255,255,255,0.03);
+    text-decoration: none; line-height: 0;
+    transition: border-color 0.15s, background 0.15s;
+}
+.footer-trust-badge a:hover{ border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); }
+.footer-trust-badge img{ width: 46px; height: 46px; display: block; }
+.footer-trust-caption{
+    font-size: 12px; font-weight: 500;
+    color: rgba(255,255,255,0.62); line-height: 1.2;
+    transition: color 0.15s;
+}
+.footer-trust-badge a:hover .footer-trust-caption{ color: rgba(255,255,255,0.7); }
+.footer-col h2,
+.footer-col h4{
+    font-size: 13px; font-weight: 500;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 12px;
+}
+.footer-col a{
+    display: block; padding: 6px 0;
+    font-size: 13.5px; color: rgba(255,255,255,0.66);
+    text-decoration: none; transition: color 0.15s;
+}
+.footer-col a:hover{ color: #fff; }
+.footer-bottom{ padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.07); font-size: 12px; color: rgba(255,255,255,0.62); }
+.footer .footer-bottom{ display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 32px; }
+.footer-legal{ display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; }
+.footer-legal a,
+.footer-profiles a{ color: rgba(255,255,255,0.66); text-decoration: none; transition: color 0.15s; }
+.footer-legal a:hover,
+.footer-profiles a:hover{ color: #fff; }
+.footer-profiles{ display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; list-style: none; }
+
+/* ===== REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+    html{ scroll-behavior: auto; }
+    *{ transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+    .footer-grid{ grid-template-columns: 1fr 1fr; gap: 32px; }
+    .ghost-crane{ left: -36px; width: min(38vw, 440px, calc((100% - 56px) * 720 / 650)); }
+}
+
+@media (max-width: 768px) {
+    .nav-links{
+        display: none; position: fixed; top: 64px; left: 0; right: 0;
+        background: var(--bg); flex-direction: column; align-items: stretch;
+        padding: 16px 24px 20px; gap: 4px;
+        border-bottom: 1px solid var(--border); box-shadow: var(--shadow-lg);
+    }
+    .nav-links.active{ display: flex; }
+    .nav-links .nav-link{ padding: 6px 0; font-size: 14px; }
+    .nav-links .nav-cta{ justify-content: center; margin-top: 8px; }
+    .mobile-toggle{ display: flex; }
+    .home-page .hero-subtitle,
+    .section-desc{ font-size: 14.5px; }
+    .section-heading{ font-size: clamp(34px, 9vw, 44px); }
+    .ghost-crane,
+    .ghost-factory{ display: none; }
+    .band-label-svg{ font-size: 9px; }
+    .footer-grid{ grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+    .container{ padding: 0 20px; }
+}
+
+/* ===== SCROLL REVEAL (shared, progressive enhancement) =====
+   Visible by default so content is never hidden without JS.
+   html.js + motion preference enables the entrance transition. */
+[data-animate] {
+    opacity: 1;
+    transform: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+    html.js [data-animate]:not(.is-visible) {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    html.js [data-animate] {
+        transition: opacity 0.44s ease, transform 0.44s ease;
+    }
+    html.js [data-animate].is-visible {
+        opacity: 1;
+        transform: none;
+    }
+    html.js [data-delay="100"] { transition-delay: 0.08s; }
+    html.js [data-delay="200"] { transition-delay: 0.15s; }
+    html.js [data-delay="300"] { transition-delay: 0.22s; }
+}
+
+body.nav-open { overflow: hidden; }
+
+/* ===== Homepage-scoped overrides (nav, footer). The hero film and its
+   sections are styled in home-cinematic.css. ===== */
+
+/* ===== HERO REBUILD: 100vh split + invoice document card ===== */
+
+/* --- invoice document card --- */
+
+/* extracted-field highlights — light up in sequence on the loop */
+/* approval stamp — presses on near the end of the loop */
+
+/* --- ERP marquee: keep stage spacing under the split hero --- */
+
+/* ===== JOURNEY: animated two-lane invoice centerpiece (dark) ===== */
+/* friction markers — rust diamond on the named friction steps */
+/* step states (animating mode only) */
+/* invoice token — rides ABOVE the node track (stem points at the active node,
+   so step checkmarks are never covered) */
+/* lane-B micro details — fully visible in static mode, gated in animating mode */ /* staggered below the posted chip's band so neighbours never collide */
+/* experimental manual-lane animation (revision 5 #1) — isolated .j-manual-*;
+   cursor/pile/details stay hidden unless JS adds .j-manual-live / .j-manual-on */
+
+/* ===== PROBLEM: merged rolling pain curve (dark) ===== */
+/* curve mode — engaged only when JS adds .ind-curve; items sit on an INVISIBLE
+   arc (no ring, no ticks), dimming toward the ends, active largest with dash */
+
+/* ===== FEATURES: six animated mini-document artifacts (light) ===== */
+/* per-card animation stagger */
+/* shared primitives */
+/* 1 — partial invoices: line fills + remaining counter ticking down */
+/* 2 — credit memos: stamp presses on */
+/* 3 — handwritten field tickets: scrawl morphs to typed text */
+/* 4 — pay applications: cumulative billing bar advances */
+/* 5 — vendor statements: rows reconcile check by check */
+/* 6 — debit memos: amount flips sign */
+
+/* ===== AGENTS: auto-rotating spotlight (presentation only; copy locked) ===== */
+/* rotating mode — engaged only when JS adds .is-rotating */
+
+/* Mobile carousel controls: keep arrows + dots visible and tappable */
+
+/* ===== RESULTS: large metrics + $200M quote scale ===== */
+
+/* ===== FAQ (light) ===== */
+
+/* ===== REDESIGN REDUCED MOTION: static final states, no auto-playing motion ===== */
+
+/* ===== REDESIGN RESPONSIVE ===== */
+@media (max-width: 1024px){
+    /* Invoice is desktop-only — hide completely on tablet/mobile */
+}
+@media (max-width: 768px){
+    /* Fill the screen with stable viewport height — avoid dvh so the
+       mobile browser chrome collapsing on scroll doesn't resize/jerk the hero */
+    /* journey: single column, lanes stack, steps wrap, with-lane fully lit */
+    /* problem dial: single column, tighter arc */
+    /* agents spotlight carousel (same as desktop) */
+}
+
+/* ===== SHARED SECONDARY PAGE SYSTEM ===== */
+.product-page {
+    background: #fff;
+}
+
+.product-page .hero,
+.product-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 132px 0 88px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.product-hero::before,
+.product-hero::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+}
+
+.product-hero::before {
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+    background-size: 120px 120px;
+    opacity: 0.32;
+    mask-image: linear-gradient(180deg, rgba(0,0,0,0.55), transparent 88%);
+    -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.55), transparent 88%);
+}
+
+.product-hero::after {
+    display: none;
+    right: 4%;
+    top: 112px;
+    width: 460px;
+    height: 460px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0.08) 28%, rgba(119,135,155,0.06) 54%, transparent 76%);
+    filter: blur(24px);
+    opacity: 0.92;
+}
+
+.product-hero .container {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-content {
+    max-width: 760px;
+}
+
+.product-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    margin-bottom: 22px;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: rgba(255,255,255,0.68);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-2);
+}
+
+.highlight-text {
+    color: var(--copper-700);
+}
+
+.features-section {
+    padding: 96px 0;
+}
+
+.section-header {
+    max-width: 740px;
+    margin-bottom: 34px;
+}
+
+.section-title {
+    font-family: var(--font-display);
+    font-size: clamp(38px, 4vw, 56px);
+    font-weight: 600;
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    margin-bottom: 12px;
+}
+
+.section-subtitle {
+    font-size: 17px;
+    line-height: 1.72;
+    color: var(--text-2);
+}
+
+.automation-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.automation-column {
+    padding: 28px;
+    border-radius: 24px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: rgba(255,255,255,0.62);
+    box-shadow: 0 24px 48px rgba(72,89,113,0.05);
+}
+
+.automation-column h3 {
+    margin-bottom: 16px;
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--text);
+}
+
+.automation-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.automation-list li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text-2);
+}
+
+.automation-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 11px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--copper-500);
+}
+
+.agents-showcase {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.agent-card {
+    padding: 28px;
+    border-radius: 24px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: rgba(255,255,255,0.62);
+    box-shadow: 0 24px 48px rgba(72,89,113,0.05);
+}
+
+.agent-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.agent-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, var(--copper-600), var(--copper-700));
+    box-shadow: 0 14px 28px rgba(58, 71, 88, 0.22);
+}
+
+.agent-title {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--text);
+}
+
+.agent-desc {
+    font-size: 15px;
+    line-height: 1.72;
+    color: var(--text-2);
+}
+
+.section-divider.fade {
+    height: 56px;
+    background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.08));
+}
+
+.cta-button,
+.hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: var(--radius-full);
+    text-decoration: none;
+    color: #fff;
+    background: linear-gradient(135deg, #3b495d 0%, #263240 100%);
+    box-shadow: 0 18px 32px rgba(36, 47, 61, 0.16);
+    transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.cta-button:hover,
+.hero-cta:hover {
+    transform: translateY(-1px);
+    background: linear-gradient(135deg, #324153 0%, #1f2a36 100%);
+    box-shadow: 0 22px 40px rgba(36, 47, 61, 0.2);
+}
+
+/* ===== SECONDARY PRODUCT RESPONSIVE ===== */
+@media (max-width: 1024px) {
+.automation-grid { grid-template-columns: 1fr; }
+.agents-showcase { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+.home-page .hero-subtitle,
+    .section-subtitle,
+    .home-page .section-desc {
+        font-size: 16px;
+    }
+.home-page .section-heading,
+    .section-title {
+        font-size: clamp(34px, 12vw, 44px);
+    }
+}
+
+/* ===== SHARED NEUTRAL BRAND COLOR + SURFACE SYSTEM ===== */
+/* Applied site-wide so every page matches the homepage. */
+:root,
+.home-page,
+.brand-theme{
+    --copper: #5f5f5a;
+    --copper-100: #efefec;
+    --copper-200: #deded9;
+    --copper-300: #b7b7b0;
+    --copper-400: #898983;
+    --copper-500: #5f5f5a;
+    --copper-600: #343432;
+    --copper-700: #1c1c1b;
+    --teal: #65655f;
+    --teal-100: #efefec;
+    --bg: #fff;
+    --bg-subtle: #f6f6f3;
+    --bg-muted: #e8e8e3;
+    --text: #161719;
+    --text-2: #62625e;
+    --text-3: #6f6f6a;
+    --border: rgba(0,0,0,0.09);
+    --border-soft: rgba(0,0,0,0.06);
+    --border-hover: rgba(0,0,0,0.16);
+    --accent: #343432;
+    --accent-hover: #1c1c1b;
+    --primary: #343432;
+    --primary-rgb: 52, 52, 50;
+    --brand-action: #111214;
+    --brand-action-hover: #242629;
+    --brand-footer: #0c0d0e;
+    --brand-button-shadow:
+        0 0 0 1px rgba(0,0,0,0.08),
+        0 1px 2px rgba(0,0,0,0.14),
+        0 6px 14px rgba(0,0,0,0.08);
+    --brand-button-shadow-hover:
+        0 0 0 1px rgba(0,0,0,0.10),
+        0 2px 4px rgba(0,0,0,0.14),
+        0 8px 18px rgba(0,0,0,0.10);
+    --brand-secondary-shadow:
+        0 0 0 1px rgba(0,0,0,0.10),
+        0 1px 2px rgba(0,0,0,0.06),
+        0 2px 4px rgba(0,0,0,0.04);
+    --brand-secondary-shadow-hover:
+        0 0 0 1px rgba(0,0,0,0.15),
+        0 1px 2px rgba(0,0,0,0.08),
+        0 4px 8px rgba(0,0,0,0.06);
+    --home-surface-shadow:
+        0 0 0 1px rgba(0,0,0,0.07),
+        0 1px 2px -1px rgba(0,0,0,0.07),
+        0 2px 4px rgba(0,0,0,0.04);
+    --home-surface-shadow-hover:
+        0 0 0 1px rgba(0,0,0,0.11),
+        0 1px 2px -1px rgba(0,0,0,0.08),
+        0 4px 8px rgba(0,0,0,0.06);
+    background: #fff;
+}
+
+.home-page .nav{
+    background: rgba(255,255,255,0.9);
+    border-bottom-color: rgba(0,0,0,0.07);
+}
+.home-page .nav-cta,
+.brand-theme .nav-cta{
+    background: var(--brand-action);
+    border: 0;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.12);
+}
+.home-page .nav-cta:hover,
+.brand-theme .nav-cta:hover{
+    background: var(--brand-action-hover);
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.10), 0 4px 10px rgba(0,0,0,0.14);
+}
+.home-page .footer,
+.brand-theme .footer{
+    background: var(--brand-footer);
+    border-top-color: rgba(255,255,255,0.08);
+}
+.home-page .footer-col h4::before,
+.brand-theme .footer-col h2::before, .footer-col h4::before{ background: rgba(255,255,255,0.28); }
+
+/* ===== HOMEPAGE SPACING + DENSITY SYSTEM ===== */
+
+.home-page .footer, .brand-theme .footer{ padding: 52px 0 24px; }
+.home-page .footer-grid, .brand-theme .footer-grid{ gap: 36px; margin-bottom: 32px; }
+.home-page .footer-trust-badge, .brand-theme .footer-trust-badge{ margin-top: 18px; }
+.home-page .footer-col a, .brand-theme .footer-col a{ padding: 4px 0; }
+.home-page .footer-bottom, .brand-theme .footer-bottom{ padding-top: 18px; }
+
+@media (max-width: 768px){
+    .home-page .footer, .brand-theme .footer{ padding: 44px 0 22px; }
+    .home-page .footer-grid, .brand-theme .footer-grid{ gap: 28px; margin-bottom: 28px; }
+}
+
+/* ===== SITE-WIDE BRAND COMPONENTS =====
+   Every page uses the homepage's buttons, header, and footer. Page-specific
+   rules above may still adjust layout, but not the brand treatment. */
+/* Solid white: a translucent header turns grey over the dark sections. */
+.nav,
+.home-page .nav,
+.nav.scrolled{
+    background: #fff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-bottom-color: rgba(0,0,0,0.07);
+}
+.nav-cta{
+    background: var(--brand-action);
+    border: 0;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.12);
+}
+.nav-cta:hover{
+    background: var(--brand-action-hover);
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.10), 0 4px 10px rgba(0,0,0,0.14);
+}
+.nav-link[aria-current="page"]{ color: var(--text); }
+
+.btn-primary,
+.btn-secondary{
+    min-height: 46px;
+    padding: 0 16px 0 18px;
+    border: 0;
+    border-radius: 10px;
+    font-weight: 600;
+    transition-property: background-color, box-shadow, transform;
+    transition-duration: 150ms;
+    transition-timing-function: ease-out;
+}
+.btn-primary{
+    color: #fff;
+    background: var(--brand-action);
+    box-shadow: var(--brand-button-shadow);
+}
+.btn-primary:hover{
+    background: var(--brand-action-hover);
+    box-shadow: var(--brand-button-shadow-hover);
+    transform: none;
+}
+.btn-secondary{
+    color: var(--text);
+    background: #fff;
+    box-shadow: var(--brand-secondary-shadow);
+}
+.btn-secondary:hover{
+    background: #fff;
+    box-shadow: var(--brand-secondary-shadow-hover);
+    transform: none;
+}
+.btn-primary:active,
+.btn-secondary:active{ transform: scale(0.96); }
+
+.footer{
+    background: var(--brand-footer);
+    border-top-color: rgba(255,255,255,0.08);
+}
+.footer-col h2::before, .footer-col h4::before{ background: rgba(255,255,255,0.28); }
+
+h1, h2, h3{ text-wrap: balance; }
+p, li{ text-wrap: pretty; }
+@media (max-width: 1024px){
+    .footer-brand{ grid-column: 1 / -1; max-width: none; }
+}
+@media (max-width: 640px){
+    .footer-grid{ grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+}
+
+/* Eyebrows above left-aligned headings should line up with them. */
+.hub-hero-copy .section-eyebrow,
+.hub-section-head .section-eyebrow,
+.answer-hero .section-eyebrow,
+.answer-section-head .section-eyebrow,
+.blog-index-hero .section-eyebrow,
+.demo-copy .section-eyebrow{ text-align: left; }
+
+/* Homepage hero proof line */
+
+/* ===== CINEMATIC SITE SYSTEM =====
+   Shared by every page so the site reads as one: ink header, paper pages,
+   light display type, copper for emphasis, coral for the primary action.
+   The homepage adds its own layer in /home-cinematic.css. Layout <style>
+   blocks are Astro-scoped with attribute selectors, which outrank any plain
+   class selector here, so the rules that reach into them carry !important. */
+:root,
+.home-page,
+.brand-theme{
+    --copper: #3a3a3a;
+    --copper-100: #f1f0ee;
+    --copper-200: #e4e2df;
+    --copper-300: #c9c6c2;
+    --copper-400: #9f9c98;
+    --copper-500: #6b6967;
+    --copper-600: #3a3a3a;
+    --copper-700: #242424;
+    --teal: #3d9b73;
+    --teal-100: #dcfceb;
+    --coral: #e8604f;
+    --coral-400: #f97468;
+    --coral-500: #e8604f;
+    --coral-600: #d64535;
+    --bg: #f6f5f4;
+    --bg-subtle: #efedeb;
+    --bg-muted: #e4e0dc;
+    --text: #0f0f0f;
+    --text-2: #4b4b4b;
+    --text-3: #6b6b6b;  /* 4.9:1 on paper; the old #8a8a8d failed at 3.4:1 */
+    --border: rgba(15,15,15,0.12);
+    --border-soft: rgba(15,15,15,0.08);
+    --border-hover: rgba(15,15,15,0.24);
+    --accent: #0f0f0f;
+    --accent-hover: #2b2b2c;
+    --primary: #0f0f0f;
+    --primary-rgb: 15, 15, 15;
+    --brand-action: #e8604f;
+    --brand-action-hover: #d64535;
+    --brand-footer: #0f0f0f;
+    --brand-button-shadow: none;
+    --brand-button-shadow-hover: none;
+    --brand-secondary-shadow: 0 0 0 1px rgba(15,15,15,0.18);
+    --brand-secondary-shadow-hover: 0 0 0 1px rgba(15,15,15,0.36);
+    --home-surface-shadow: 0 0 0 1px rgba(15,15,15,0.10);
+    --home-surface-shadow-hover: 0 0 0 1px rgba(15,15,15,0.24);
+    background: #f6f5f4;
+}
+body,
+body.hub-body,
+body.answer-body,
+body.blog-body,
+body.blog-index-body{ background: #f6f5f4; color: #0f0f0f; }
+
+/* Header: ink on every page */
+.nav,
+.nav.scrolled{
+    background: rgba(15,15,15,0.92);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    -webkit-backdrop-filter: blur(18px) saturate(120%);
+    backdrop-filter: blur(18px) saturate(120%);
+}
+.logo-text{ color: #f6f5f4; }
+.nav-link{ color: rgba(246,245,244,0.66); }
+.nav-link:hover,
+.nav-link[aria-current="page"]{ color: #f6f5f4; }
+.nav-cta{
+    background: #f6f5f4;
+    color: #0f0f0f;
+    border: 0;
+    border-radius: 999px;
+    box-shadow: none;
+}
+.nav-cta:hover{ background: #fff; box-shadow: none; transform: none; }
+.mobile-toggle span{ background: #f6f5f4; }
+@media (max-width: 768px){
+    .nav-links{ background: #0f0f0f; border-bottom-color: rgba(255,255,255,0.08); box-shadow: none; }
+    .nav-links .nav-link{ color: rgba(246,245,244,0.8); }
+}
+
+/* Buttons: coral pill for the action, hairline pill for the alternative */
+.btn-primary,
+.btn-secondary{
+    min-height: 46px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 999px;
+    font-weight: 500;
+}
+.btn-primary{ color: #fff; background: #e8604f; box-shadow: none; }
+.btn-primary:hover{ background: #d64535; box-shadow: none; transform: none; }
+.btn-secondary{ color: #0f0f0f; background: transparent; box-shadow: 0 0 0 1px rgba(15,15,15,0.22); }
+.btn-secondary:hover{ background: rgba(15,15,15,0.04); box-shadow: 0 0 0 1px rgba(15,15,15,0.45); transform: none; }
+
+/* Labels in sentence case, display type light */
+.section-eyebrow{
+    font-size: 13px; font-weight: 500;
+    letter-spacing: 0; text-transform: none;
+    color: #67676a;
+}
+.section-eyebrow.light{ color: rgba(246,245,244,0.62); }
+.hub-guide-arrow,
+.answer-related-grid span,
+.article-crumbs,
+.toc-label,
+.tool-crumbs,
+.tool-hero .tool-eyebrow,
+.tool-kicker,
+.blog-section-label{
+    font-family: var(--font) !important;
+    font-size: 13px !important; font-weight: 500 !important;
+    letter-spacing: 0 !important; text-transform: none !important;
+}
+.tool-hero .tool-eyebrow,
+.tool-kicker,
+.blog-section-label{ color: #67676a !important; }
+
+.hero-title,
+.section-heading,
+.hub-hero-copy h1,
+.answer-hero h1,
+.blog-index-hero h1,
+.tools-header h1,
+.tool-hero h1,
+.demo-copy h1,
+.article-title,
+.hub-cta h2,
+.article-cta h2,
+.hub-deep-block h2,
+.answer-section-head h2,
+.blog-topic-head h2,
+.tool-section h2{
+    font-weight: 300 !important;
+    letter-spacing: -0.035em !important;
+}
+.hub-stat-value,
+.hub-hero-stat strong,
+.tool-headline .value{ font-weight: 300 !important; }
+.article-content h2,
+.hub-faq-item h3,
+.answer-faq-list h3,
+.blog-start-card h3,
+.tool-card h2,
+.tool-panel h2{ font-weight: 500 !important; }
+
+/* Surfaces: hairlines on paper, no drop shadows */
+.tool-panel,
+.tool-lines,
+.tool-related a,
+.blog-start-card,
+.demo-calendar-card,
+.tool-card{ background: #fdfdfc !important; }
+.tool-card:hover{ box-shadow: 0 0 0 1px rgba(15,15,15,0.24) !important; transform: none !important; }
+
+/* Dark closing blocks: flat ink, no glow */
+.hub-cta,
+.article-cta,
+.tool-headline{
+    background: #0f0f0f !important;
+}
+
+a:focus-visible,
+button:focus-visible{ outline-color: #0f0f0f; }
