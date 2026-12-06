@@ -8,7 +8,7 @@ export default function Nav() {
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <div className="bg-ink px-4 py-1.5 text-center font-mono text-[11px] tracking-[0.02em] text-white/60">
-        A concept tool for ProcIndex by Dhruv Paleja <span className="hidden sm:inline">· not affiliated · every vendor here is fictional</span>
+        Concept by Dhruv Paleja · not ProcIndex's official site<span className="hidden sm:inline"> · every vendor here is fictional</span>
       </div>
       <motion.nav animate={{ backgroundColor: solid ? "rgba(15,15,15,0.86)" : "rgba(15,15,15,0)", borderColor: solid ? "rgba(255,255,255,0.10)" : "rgba(255,255,255,0)" }}
         transition={{ duration: 0.3 }} className="border-b backdrop-blur-[10px]">
